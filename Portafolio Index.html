@@ -1,0 +1,136 @@
+<!doctype html>
+<link rel="stylesheet" href="style.css">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio – Jeronimo Román Cardona</title>
+  <meta name="description" content="Portafolio junior: proyectos, habilidades y contacto.">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22d3ee;
+      --stroke: #1f2937;
+    }
+    :root.light {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #475569;
+      --accent: #0ea5e9;
+      --stroke: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header, main, footer { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--stroke); }
+    nav a { color: var(--text); text-decoration: none; margin-left: 12px; padding: 6px 8px; border-radius: 8px; }
+    nav a:hover { background: rgba(255,255,255,0.06); }
+    h1, h2, h3 { margin: 12px 0; }
+    section { padding: 24px 0; }
+    .btn { display: inline-block; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--stroke); color: var(--text); text-decoration: none; }
+    .btn:hover { transform: translateY(-1px); }
+    .proyecto { border: 1px solid var(--stroke); border-radius: 12px; padding: 12px; margin-bottom: 12px; background: rgba(255,255,255,0.02); }
+    .acciones a { margin-right: 10px; }
+    footer { border-top: 1px solid var(--stroke); display: flex; justify-content: space-between; align-items: center; }
+    @media (max-width: 720px) { nav { display: none; } }
+    @media print {
+      header, nav, .btn, #themeBtn { display: none !important; }
+      body { color: #111; background: #fff; }
+    }
+  </style>
+</head>
+<script src="script.js"></script>
+<body>
+  <header>
+    <h1>Jeronimo Román Cardona</h1>
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero">
+      <h2>Desarrollador en Formación</h2>
+      <p>Aprendiz dedicado al desarrollo de software, con enfoque en dominar frontend y backend por completo.</p>
+      <a href="#proyectos" class="btn">Ver proyectos</a>
+    </section>
+
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <p>Jeronimo Román Cardona es un estudiante en formación con una orientación clara hacia el aprendizaje profundo y el desarrollo integral en el ámbito tecnológico. Actualmente cursa una técnica laboral en herramientas ofimáticas y fundamentos del desarrollo de software, fortaleciendo su visión estructurada del entorno digital. Motivado por el esfuerzo de su familia, mantiene disciplina, compromiso y una ética de trabajo enfocada en crecer cada día. Su objetivo profesional es dominar tanto el frontend como el backend, comprendiendo cada capa del desarrollo de software con precisión y excelencia.</p>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <article class="proyecto">
+        <h3>Proyecto 1</h3>
+        <p>En proceso…</p>
+      </article>
+      <article class="proyecto">
+        <h3>Proyecto 2</h3>
+        <p>En proceso…</p>
+      </article>
+      <article class="proyecto">
+        <h3>Proyecto 3</h3>
+        <p>En proceso…</p>
+      </article>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <ul>
+        <li>Python</li>
+        <li>JavaScript</li>
+        <li>Git / GitHub</li>
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+      <h3>Habilidades Blandas</h3>
+      <ul>
+        <li>Trabajo en equipo</li>
+        <li>Resolución de problemas</li>
+        <li>Paciencia en momentos difíciles</li>
+        <li>Inteligencia social</li>
+        <li>Aprendizaje autónomo</li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Correo: jeronimo.romcar2025@gmail.com</p>
+      <p>GitHub: https://github.com/romancardonajeronimo50-hue</p>
+      <p>LinkedIn: No disponible por ser menor de edad</p>
+      <p>Teléfono: 3226631761</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Jeronimo Román Cardona</p>
+    <button id="themeBtn">Cambiar tema</button>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        root.classList.toggle('light');
+        localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+      });
+    }
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
